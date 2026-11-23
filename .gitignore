@@ -1,0 +1,54 @@
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+
+# Keep the Maven Wrapper jar if we add one later
+!.mvn/wrapper/maven-wrapper.jar
+
+# IntelliJ IDEA
+.idea/*
+!.idea/codeStyles/
+!.idea/inspectionProfiles/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Eclipse / VS Code / NetBeans
+.classpath
+.project
+.settings/
+.factorypath
+.apt_generated
+.vscode/
+nbproject/private/
+nbbuild/
+nbdist/
+.nb-gradle/
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# H2 database files (file mode, dev runs)
+*.mv.db
+*.trace.db
+h2-data/
+
+# Docker
+.docker/
+
+# Local scratch (cloned tools, experiments)
+/temp/
