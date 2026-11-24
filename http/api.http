@@ -1,0 +1,67 @@
+@baseUrl = http://localhost:8080/wschat
+@room = general
+@author = alice
+
+### Health
+GET {{baseUrl}}/health
+
+### List recent messages (default limit)
+GET {{baseUrl}}/api/messages?room={{room}}
+
+### List recent messages (limit 5)
+GET {{baseUrl}}/api/messages?room={{room}}&limit=5
+
+### Post a message
+POST {{baseUrl}}/api/messages
+Content-Type: application/json
+
+{
+  "room": "{{room}}",
+  "author": "{{author}}",
+  "text": "hello from IntelliJ"
+}
+
+### Post to another room
+POST {{baseUrl}}/api/messages
+Content-Type: application/json
+
+{
+  "room": "random",
+  "author": "bob",
+  "text": "hello random"
+}
+
+### Error: missing room
+GET {{baseUrl}}/api/messages
+
+### Error: invalid room
+GET {{baseUrl}}/api/messages?room=Bad%20Room
+
+### Error: bad limit
+GET {{baseUrl}}/api/messages?room={{room}}&limit=0
+
+### Error: non-numeric limit
+GET {{baseUrl}}/api/messages?room={{room}}&limit=abc
+
+### Error: invalid JSON
+POST {{baseUrl}}/api/messages
+Content-Type: application/json
+
+{
+
+### Error: unknown property
+POST {{baseUrl}}/api/messages
+Content-Type: application/json
+
+{
+  "room": "{{room}}",
+  "author": "{{author}}",
+  "text": "hello",
+  "sentAt": "2020-01-01T00:00:00Z"
+}
+
+### Error: wrong content type
+POST {{baseUrl}}/api/messages
+Content-Type: text/plain
+
+hello
