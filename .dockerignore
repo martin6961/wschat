@@ -1,0 +1,9 @@
+.git
+.idea
+**/target
+temp
+data
+http
+*.mv.db
+*.trace.db
+*.log
